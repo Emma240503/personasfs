@@ -20,10 +20,8 @@ public class Controller {
     }
 
     @GetMapping("/findBySexo/{sexo}")
-    public List<Persona> findBySexo(@RequestParam String cedula) {
-        return personaRepository.findBySexo(cedula);
-
-
+    public List<Persona> findBySexo(@PathVariable String sexo) {
+        return personaRepository.findBySexo(sexo);
     }
 
     @GetMapping("/{cedula}")

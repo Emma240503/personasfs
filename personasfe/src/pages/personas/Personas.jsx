@@ -30,6 +30,15 @@ function Personas() {
             setPersonas(personas);
         })();
     }
+    function handleFindBySexo(sexo) {
+        const request = new Request(backend + '/personas/findBySexo/' + sexo, {method: 'GET'});
+        (async () => {
+            const response = await fetch(request);
+            if (!response.ok) {alert("Error: " + response.status); return;}
+            const personas = await response.json();
+            setPersonas(personas);
+        })();
+    }
     function handleEdit(entity){
         setPersona(entity);
     }
@@ -58,10 +67,30 @@ function Personas() {
 
     return (
         <>
-            <Edit entity={persona} handleFieldChange={handleFieldChange} handleSave={handleSave} handleClear={handleClear}/>
-            <hr/>
-            <List list={personas} handleEdit={handleEdit} handleDelete={handleDelete}
-            />
+            return (
+            <>
+                <Edit entity={persona} handleFieldChange={handleFieldChange} handleSave={handleSave} handleClear={handleClear}/>
+                <hr/>
+                <div style={{display:'flex', gap:'8px', margin:'8px 0', justifyContent:'center'}}>
+                    <button
+                        onClick={() => handleFindBySexo('M')}
+                        style={{background:'rgba(42,123,155,1)', color:'white', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer'}}>
+                         Hombres
+                    </button>
+                    <button
+                        onClick={() => handleFindBySexo('F')}
+                        style={{background:'rgba(87,199,133,1)', color:'white', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer'}}>
+                         Mujeres
+                    </button>
+                    <button
+                        onClick={handleList}
+                        style={{background:'rgba(237,221,83,1)', color:'white', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer'}}>
+                         Todos
+                    </button>
+                </div>
+                <List list={personas} handleEdit={handleEdit} handleDelete={handleDelete}/>
+            </>
+            );
         </>
     );
 }
