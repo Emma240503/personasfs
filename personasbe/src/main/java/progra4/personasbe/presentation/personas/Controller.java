@@ -19,6 +19,13 @@ public class Controller {
         return personaRepository.findAll();
     }
 
+    @GetMapping("/findBySexo/{sexo}")
+    public List<Persona> findBySexo(@RequestParam String cedula) {
+        return personaRepository.findBySexo(cedula);
+
+
+    }
+
     @GetMapping("/{cedula}")
     public Persona read(@PathVariable String cedula) {
         try{
@@ -57,5 +64,7 @@ public class Controller {
             personaRepository.deleteById(cedula);
         }
     }
+
+
 
 }
