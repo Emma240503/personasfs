@@ -55,6 +55,16 @@ function Personas() {
             handleList();
         })();
     }
+    function handleUpdate(event){
+        event.preventDefault();
+        const request = new Request(backend+'/personas/'+persona.cedula,{method: 'PUT',headers: { 'Content-Type': 'application/json'},body: JSON.stringify(persona)});
+        (async ()=>{
+            const response = await fetch(request);
+            if (!response.ok) {alert("Error: "+response.status);return;}
+            handleClear();
+            handleList();
+        })();
+    }
     function handleDelete(entity){
         const request = new Request(backend+'/personas/'+entity.cedula,{method: 'DELETE',headers: { 'Content-Type': 'application/json'}});
         (async ()=>{
@@ -67,74 +77,71 @@ function Personas() {
 
     return (
         <>
-            return (
-            <>
-                <Edit entity={persona} handleFieldChange={handleFieldChange} handleSave={handleSave} handleClear={handleClear}/>
-                <hr/>
-                <div style={{display:'flex', gap:'8px', margin:'8px 0', justifyContent:'center'}}>
-                    <button
-                        onClick={() => handleFindBySexo('M')}
-                        style={{background:'rgba(42,123,155,1)', color:'white', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer'}}>
-                         Hombres
-                    </button>
-                    <button
-                        onClick={() => handleFindBySexo('F')}
-                        style={{background:'rgba(87,199,133,1)', color:'white', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer'}}>
-                         Mujeres
-                    </button>
-                    <button
-                        onClick={handleList}
-                        style={{background:'rgba(237,221,83,1)', color:'white', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer'}}>
-                         Todos
-                    </button>
-                </div>
-                <List list={personas} handleEdit={handleEdit} handleDelete={handleDelete}/>
-            </>
-            );
+            <Edit entity={persona} handleFieldChange={handleFieldChange} handleSave={handleSave} handleClear={handleClear} handleUpdate={handleUpdate}/>
+            <hr/>
+            <div style={{display:'flex', gap:'8px', margin:'8px 0', justifyContent:'center'}}>
+                <button
+                    onClick={() => handleFindBySexo('M')}
+                    style={{background:'rgba(42,123,155,1)', color:'white', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer'}}>
+                    Hombres
+                </button>
+                <button
+                    onClick={() => handleFindBySexo('F')}
+                    style={{background:'rgba(87,199,133,1)', color:'white', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer'}}>
+                    Mujeres
+                </button>
+                <button
+                    onClick={handleList}
+                    style={{background:'rgba(237,221,83,1)', color:'white', border:'none', borderRadius:'8px', padding:'6px 14px', cursor:'pointer'}}>
+                    Todos
+                </button>
+            </div>
+            <List list={personas} handleEdit={handleEdit} handleDelete={handleDelete}/>
         </>
     );
 }
 
-function Edit({entity,handleFieldChange,handleSave,handleClear}){
-  return (
-      <div id="formularioDiv">
-          <form name="formulario" id="formulario" onSubmit={handleSave}>
-              <table border="0" cellPadding="3" cellSpacing="4">
-                  <tbody>
-                      <tr>
-                          <td className={s.etiqueta}>Cedula</td>
-                          <td><input type="text" name="cedula" id="cedula" value={entity.cedula} required onChange={handleFieldChange}/></td>
-                      </tr>
-                      <tr>
-                          <td className={s.etiqueta}>Nombre</td>
-                          <td><input type="text" name="nombre" id="nombre" value={entity.nombre} required onChange={handleFieldChange}/></td>
-                      </tr>
-                      <tr>
-                          <td className={s.etiqueta}>Sexo</td>
-                          <td>
-                              <table>
-                                  <tbody>
-                                      <tr>
-                                          <td><input type="radio" name="sexo" value="M" id="sexoMasc" checked={entity.sexo === 'M'} required onChange={handleFieldChange}/></td>
-                                          <td className={s.tdMasc}></td>
-                                          <td><input type="radio" name="sexo" value="F" id="sexoFem" checked={entity.sexo === 'F'} required onChange={handleFieldChange}/></td>
-                                          <td className={s.tdFem}></td>
-                                      </tr>
-                                  </tbody>
-                              </table>
-                          </td>
-                      </tr>
-                      <tr>
-                          <td className={s.titulo} colSpan="2">
-                              <input id="registrar" className={s.boton} type="submit" value="Registrar" /> &nbsp;
-                              <input id="limpiar" className={s.boton} type="button" value="Limpiar" onClick={handleClear}/>
-                          </td>
-                      </tr>
-                  </tbody>
-              </table>
-          </form>
-      </div>
-  )
+function Edit({entity,handleFieldChange,handleSave,handleClear,handleUpdate}){
+    return (
+        <div id="formularioDiv">
+            <form name="formulario" id="formulario" onSubmit={handleSave}>
+                <table border="0" cellPadding="3" cellSpacing="4">
+                    <tbody>
+                    <tr>
+                        <td className={s.etiqueta}>Cedula</td>
+                        <td><input type="text" name="cedula" id="cedula" value={entity.cedula} required onChange={handleFieldChange}/></td>
+                    </tr>
+                    <tr>
+                        <td className={s.etiqueta}>Nombre</td>
+                        <td><input type="text" name="nombre" id="nombre" value={entity.nombre} required onChange={handleFieldChange}/></td>
+                    </tr>
+                    <tr>
+                        <td className={s.etiqueta}>Sexo</td>
+                        <td>
+                            <table>
+                                <tbody>
+                                <tr>
+                                    <td><input type="radio" name="sexo" value="M" id="sexoMasc" checked={entity.sexo === 'M'} required onChange={handleFieldChange}/></td>
+                                    <td className={s.tdMasc}></td>
+                                    <td><input type="radio" name="sexo" value="F" id="sexoFem" checked={entity.sexo === 'F'} required onChange={handleFieldChange}/></td>
+                                    <td className={s.tdFem}></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td className={s.titulo} colSpan="2">
+                            <input id="registrar" className={s.boton} type="submit" value="Registrar" /> &nbsp;
+                            <input id="editar" className={s.boton} type="button" value="Editar" onClick={handleUpdate} /> &nbsp;
+                            <input id="limpiar" className={s.boton} type="button" value="Limpiar" onClick={handleClear}/>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </form>
+        </div>
+    )
 }
 
 function List({list, handleEdit, handleDelete}){
@@ -142,12 +149,12 @@ function List({list, handleEdit, handleDelete}){
         <div id="listadoDiv">
             <table className={s.grid}>
                 <thead>
-                    <tr><th>Cedula</th>
-                        <th>Nombre</th>
-                        <th>Sexo</th><th>...</th><th>...</th></tr>
+                <tr><th>Cedula</th>
+                    <th>Nombre</th>
+                    <th>Sexo</th><th>...</th><th>...</th></tr>
                 </thead>
                 <tbody id="listado">
-                    {list.map(persona => <Item persona={persona} key={persona.cedula} handleEdit={handleEdit} handleDelete={handleDelete}/>)}
+                {list.map(persona => <Item persona={persona} key={persona.cedula} handleEdit={handleEdit} handleDelete={handleDelete}/>)}
                 </tbody>
             </table>
         </div>
